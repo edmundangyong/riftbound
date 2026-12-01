@@ -9,6 +9,11 @@ def clean(value):
     stripped = value.strip()
     return stripped if stripped != "" else None
 
+def clean_int(value):
+    if value is None or value.strip() == "":
+        return 0
+    return int(value.strip())
+
 def import_sets():
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -61,6 +66,39 @@ def import_cards():
     conn.close()
     print(f"IMPORTED CARDS")
 
+def import_quantities():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("PRAGMA foreign_keys = ON;")
+
+    with open('csv/cards.csv', mode='r', encoding='utf-8-sig', newline='') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            cursor.execute('''
+                UPDATE cards
+                SET
+                    quantity_en = ?,
+                    quantity_foil_en = ?,
+                    quantity_promo_en = ?,
+                    quantity_fr = ?,
+                    quantity_foil_fr = ?,
+                    quantity_promo_fr = ?
+                WHERE id = ?
+            ''', (
+                clean_int(row.get('quantity_en')),
+                clean_int(row.get('quantity_foil_en')),
+                clean_int(row.get('quantity_promo_en')),
+                clean_int(row.get('quantity_fr')),
+                clean_int(row.get('quantity_foil_fr')),
+                clean_int(row.get('quantity_promo_fr')),
+                clean(row['id'])
+            ))
+
+    conn.commit()
+    conn.close()
+    print(f"IMPORTED QUANTITIES")
+
 if __name__ == '__main__':
-    import_sets()
-    import_cards()
+    # import_sets()
+    # import_cards()
+    import_quantities()

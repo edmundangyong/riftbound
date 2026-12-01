@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIFTBOUND</title>
+</head>
+<body>
+
+    <form method="GET" action="/">
+        <input type="text" name="code" placeholder="Enter card code" value="{{ code }}" autofocus required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if not_found %}
+        <p>Card "{{ code | upper }}" not found.</p>
+    {% endif %}
+
+    {% if card %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Language</th>
+                    <th>Regular</th>
+                    <th>Foil</th>
+                    <th>Promo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>EN</td>
+                    <td>{{ card.quantity_en }}</td>
+                    <td>{{ card.quantity_foil_en }}</td>
+                    <td>{{ card.quantity_promo_en }}</td>
+                </tr>
+                <tr>
+                    <td>FR</td>
+                    <td>{{ card.quantity_fr }}</td>
+                    <td>{{ card.quantity_foil_fr }}</td>
+                    <td>{{ card.quantity_promo_fr }}</td>
+                </tr>
+            </tbody>
+        </table>
+    {% endif %}
+
+</body>
+</html>
